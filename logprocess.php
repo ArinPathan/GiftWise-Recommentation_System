@@ -8,7 +8,7 @@ function test_input($data) {
 }
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: logindex.php");
+    header("Location:../view/ logindex.php");
     exit();
 }
 
@@ -101,3 +101,8 @@ $old = [
 ];
 
 include "logindex.php";
+session_regenerate_id(true);
+$_SESSION["admin_id"] = (int)$admin["id"];
+$_SESSION["admin_name"] = $admin["full_name"];
+header("Location: ../view/logsuccess.php");
+exit();
