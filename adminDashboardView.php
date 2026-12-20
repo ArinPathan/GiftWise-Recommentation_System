@@ -1,0 +1,8 @@
+<?php require_once __DIR__ . "/../config/auth.php"; requireAdmin(); require_once __DIR__ . "/../model/adminModel.php"; $admin=getAdminById((int)$_SESSION["admin_id"]); ?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Giftwise Admin Dashboard</title></head><body>
+<h1>Hello, <?php echo htmlspecialchars($admin["full_name"] ?? "Admin"); ?></h1>
+<nav><a href="customerView.php">Customers</a> | <a href="categoryView.php">Categories</a> | <a href="occasionView.php">Occasions</a> | <a href="curatorView.php">Gift Curators</a> | <a href="reviewView.php">Reviews</a> | <a href="../controller/logoutController.php">Logout</a></nav>
+<h2>Admin Profile</h2><form id="profileForm"><input name="full_name" placeholder="Full name" value="<?php echo htmlspecialchars($admin["full_name"] ?? ""); ?>" required><input type="email" name="email" value="<?php echo htmlspecialchars($admin["email"] ?? ""); ?>" required><input type="password" name="current_password" placeholder="Current password" required><input type="password" name="new_password" placeholder="New password (optional)"><input type="password" name="confirm_password" placeholder="Confirm new password"><button>Update Profile</button></form><p id="profileMessage"></p>
+<script>
+document.getElementById('profileForm').addEventListener('submit',async function(e){e.preventDefault();let r=await fetch('../controller/adminController.php',{method:'POST',body:new FormData(this)});let j=await r.json();document.getElementById('profileMessage').textContent=j.message;if(j.success)this.querySelector('[name=current_password]').value='';});
+</script></body></html>

@@ -1,51 +1,6 @@
-<?php
-$errors = $errors ?? [];
-$old = $old ?? [];
-
-$remembered = $_COOKIE["remember_identifier"] ?? "";
-if (!is_string($remembered)) {
-    $remembered = "";
-}
-?>
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Login</title>
-    <style>
-        .error { color: red; }
-    </style>
-</head>
-<body>
-
-<h2>Login</h2>
-
-<form action="logprocess.php" method="POST">
-
-    <p class="error"><?php echo $errors["general"] ?? ""; ?></p>
-
-    Email/Username:<br>
-    <input type="text" name="identifier"
-        value="<?php echo htmlspecialchars($old["identifier"] ?? $remembered); ?>">
-    <span class="error"><?php echo $errors["identifier"] ?? ""; ?></span>
-    <br><br>
-
-    Password:<br>
-    <input type="password" name="password">
-    <span class="error"><?php echo $errors["password"] ?? ""; ?></span>
-    <br><br>
-
-    <input type="checkbox" name="remember" value="yes"
-        <?php if (($old["remember"] ?? ($remembered !== "" ? "yes" : "")) === "yes") echo "checked"; ?>>
-    Remember me (email/username)
-
-    <a href="forgotpassword.php">Forget Password?</a>
-    <br><br>
-
-    <input type="submit" value="Login">
-
-</form>
-
-<p>Don't have an account? <a href="regindex.php">Sign Up</a></p>
-
-</body>
-</html>
+<?php if (session_status() === PHP_SESSION_NONE) session_start(); ?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Giftwise Admin Login</title><link rel="stylesheet" href="../assets/css/login.css"></head><body>
+<div class="login-container"><h1>Giftwise Admin Login</h1>
+<?php if (!empty($_SESSION["login_error"])): ?><p class="error"><?php echo htmlspecialchars($_SESSION["login_error"]); unset($_SESSION["login_error"]); ?></p><?php endif; ?>
+<form action="../controller/logprocess.php" method="POST"><label>Email</label><input type="email" name="email" required><label>Password</label><input type="password" name="password" required><button type="submit">Login</button></form>
+</div></body></html>
